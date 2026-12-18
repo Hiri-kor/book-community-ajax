@@ -1,0 +1,182 @@
+[
+  {
+    "model": "books.book",
+    "pk": 1,
+    "fields": {
+      "title": "샘플 도서 1",
+      "description": "샘플 소설 데이터입니다. 바닷가 마을에 사는 주인공이 오래된 편지를 발견하고 가족의 기억을 따라가는 이야기를 가정한 예시 소개입니다.",
+      "isbn": "9790000000001",
+      "cover": "https://example.com/covers/sample-1.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2024-01-15",
+      "author": "샘플 저자 A",
+      "author_info": "샘플 저자 A의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-a.jpg",
+      "customer_review_rank": 8.5,
+      "subTitle": "샘플 부제 1",
+      "category": 1
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 2,
+    "fields": {
+      "title": "샘플 도서 2",
+      "description": "샘플 소설 데이터입니다. 바닷가 마을을 떠난 주인공이 도시에서 새로운 가족을 만나는 이야기를 가정한 예시 소개입니다.",
+      "isbn": "9790000000002",
+      "cover": "https://example.com/covers/sample-2.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2024-03-02",
+      "author": "샘플 저자 A",
+      "author_info": "샘플 저자 A의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-a.jpg",
+      "customer_review_rank": 7.0,
+      "subTitle": "샘플 부제 2",
+      "category": 1
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 3,
+    "fields": {
+      "title": "샘플 도서 3",
+      "description": "샘플 경제 데이터입니다. 가상의 작은 회사가 예산을 세우고 시장의 변화에 대응하는 과정을 가정한 예시 소개입니다.",
+      "isbn": "9790000000003",
+      "cover": "https://example.com/covers/sample-3.jpg",
+      "publisher": "예시 북스",
+      "pub_date": "2023-11-20",
+      "author": "샘플 저자 B",
+      "author_info": "샘플 저자 B의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-b.jpg",
+      "customer_review_rank": 9.0,
+      "subTitle": "샘플 부제 3",
+      "category": 2
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 4,
+    "fields": {
+      "title": "샘플 도서 4",
+      "description": "샘플 경영 데이터입니다. 가상의 팀이 시장 조사를 바탕으로 새로운 서비스를 기획하는 과정을 가정한 예시 소개입니다.",
+      "isbn": "9790000000004",
+      "cover": "https://example.com/covers/sample-4.jpg",
+      "publisher": "예시 북스",
+      "pub_date": "2024-06-10",
+      "author": "샘플 저자 C",
+      "author_info": "샘플 저자 C의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-c.jpg",
+      "customer_review_rank": 6.5,
+      "subTitle": "샘플 부제 4",
+      "category": 2
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 5,
+    "fields": {
+      "title": "샘플 도서 5",
+      "description": "샘플 자기계발 데이터입니다. 하루 일정을 기록하고 작은 습관을 꾸준히 만드는 방법을 가정한 예시 소개입니다.",
+      "isbn": "9790000000005",
+      "cover": "https://example.com/covers/sample-5.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2022-09-05",
+      "author": "샘플 저자 D",
+      "author_info": "샘플 저자 D의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-d.jpg",
+      "customer_review_rank": 7.5,
+      "subTitle": "샘플 부제 5",
+      "category": 3
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 6,
+    "fields": {
+      "title": "샘플 도서 6",
+      "description": "샘플 인문 데이터입니다. 오래된 도시의 골목과 사람들의 생활을 따라 걸으며 역사를 살펴보는 내용을 가정한 예시 소개입니다.",
+      "isbn": "9790000000006",
+      "cover": "https://example.com/covers/sample-6.jpg",
+      "publisher": "예시 북스",
+      "pub_date": "2021-04-18",
+      "author": "샘플 저자 E",
+      "author_info": "샘플 저자 E의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-e.jpg",
+      "customer_review_rank": 8.0,
+      "subTitle": "샘플 부제 6",
+      "category": 4
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 7,
+    "fields": {
+      "title": "샘플 도서 7",
+      "description": "샘플 실용 데이터입니다. 집에서 화분을 키우고 간단한 요리를 만드는 방법을 가정한 예시 소개입니다.",
+      "isbn": "9790000000007",
+      "cover": "https://example.com/covers/sample-7.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2023-02-27",
+      "author": "샘플 저자 F",
+      "author_info": "샘플 저자 F의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-f.jpg",
+      "customer_review_rank": 5.5,
+      "subTitle": "샘플 부제 7",
+      "category": 5
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 8,
+    "fields": {
+      "title": "샘플 도서 8",
+      "description": "샘플 어린이 데이터입니다. 숲속 동물 친구들이 함께 길을 찾으며 우정을 배우는 이야기를 가정한 예시 소개입니다.",
+      "isbn": "9790000000008",
+      "cover": "https://example.com/covers/sample-8.jpg",
+      "publisher": "예시 북스",
+      "pub_date": "2024-08-01",
+      "author": "샘플 저자 G",
+      "author_info": "샘플 저자 G의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-g.jpg",
+      "customer_review_rank": 9.5,
+      "subTitle": "샘플 부제 8",
+      "category": 6
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 9,
+    "fields": {
+      "title": "샘플 도서 9",
+      "description": "샘플 과학 데이터입니다. 밤하늘의 별과 행성을 관측하며 우주의 구조를 알아보는 내용을 가정한 예시 소개입니다.",
+      "isbn": "9790000000009",
+      "cover": "https://example.com/covers/sample-9.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2022-12-12",
+      "author": "샘플 저자 H",
+      "author_info": "샘플 저자 H의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-h.jpg",
+      "customer_review_rank": 8.0,
+      "subTitle": "샘플 부제 9",
+      "category": 7
+    }
+  },
+  {
+    "model": "books.book",
+    "pk": 10,
+    "fields": {
+      "title": "샘플 도서 10",
+      "description": "샘플 과학 데이터입니다. 행성의 대기와 기후를 관측 자료로 비교하며 우주 탐사를 알아보는 내용을 가정한 예시 소개입니다.",
+      "isbn": "9790000000010",
+      "cover": "https://example.com/covers/sample-10.jpg",
+      "publisher": "샘플 출판사",
+      "pub_date": "2025-05-30",
+      "author": "샘플 저자 H",
+      "author_info": "샘플 저자 H의 예시 소개입니다. 실제 인물이 아닙니다.",
+      "author_photo": "https://example.com/authors/sample-h.jpg",
+      "customer_review_rank": 7.0,
+      "subTitle": "샘플 부제 10",
+      "category": 7
+    }
+  }
+]

@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>도서 상세 페이지</h1>
+
+  {% if book.cover %}
+    <div style="width: 300px; margin-bottom:1rem;">
+      <img src="{{ book.cover }}" alt="" class="w-100">
+    </div>
+  {% endif %}
+  
+  <div class="d-flex flex-row justify-content-between align-items-between">
+    <h2>{{ book.title }}</h2>
+    <small style="color: #888;">
+      {{ book.category }}
+    </small>  
+  </div>
+  <p>{{ book.description }}</p>
+  <hr>
+
+  <!-- 작품 정보 섹션 -->
+  <div style="display: flex; justify-content: center; align-items: center; gap: 2rem;">
+    <!-- 작품 텍스트 정보 영역 -->
+    <div style="flex: 1;">
+      <h6>회원 리뷰 평점 : {{ book.customer_review_rank|floatformat:"0" }} / 10</h6>
+      <h6>출판사 : {{ book.publisher }}</h6>
+      <h6>출판일 : {{ book.pub_date }}</h6>
+      <h6>ISBN : {{ book.isbn }}</h6>
+    </div>
+  </div>
+
+  <!-- 작가 정보 섹션 (프로필 + 작가 텍스트 정보) -->
+  <hr>
+  <div style="display: flex; justify-content: center; align-items: center; gap: 2rem;">
+    <!-- 프로필 이미지 영역 -->
+    {% if book.author_photo %}
+      <div style="width: 120px; height: 120px;">
+        <img 
+          src="{{ book.author_photo }}" 
+          alt="{{ book.author }}" 
+          style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;"
+        >
+      </div>
+    {% endif %}
+    
+    <!-- 작가 텍스트 정보 영역 -->
+    <div style="flex: 1;">
+      <h3>{{ book.author }}</h3>
+      <p>{{ book.author_info }}</p>
+    </div>
+  </div>
+  <div>
+    <small style="color: #888;">
+      ※ 도서 정보는 직접 만든 샘플 데이터입니다.
+    </small>
+  </div>
+
+  <hr>
+  <section class="py-3" aria-labelledby="recommendations-heading">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <h2 class="h4 mb-0" id="recommendations-heading">다음에 읽을 책</h2>
+      <form id="recommendations-form" action="{% url 'books:recommendations' book.pk %}" method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-success">추천 도서 보기</button>
+      </form>
+    </div>
+    <p id="recommendations-status" class="text-body-secondary small mt-2 mb-0" role="status"></p>
+    <ul id="recommendation-list" class="row row-cols-1 row-cols-sm-3 list-unstyled g-3 mt-1 mb-0" hidden></ul>
+    <template id="recommendation-card">
+      <li class="col">
+        <a class="card h-100 text-decoration-none text-body">
+          <img alt="" class="card-img-top bg-body-tertiary object-fit-contain py-2" style="height: 12rem;" loading="lazy">
+          <div class="card-body">
+            <h3 class="h6 card-title mb-1"></h3>
+            <p class="card-text text-body-secondary small"></p>
+          </div>
+        </a>
+      </li>
+    </template>
+  </section>
+
+  <!-- Thread 영역 -->
+  <hr>
+  <div class="d-flex flex-row justify-content-between">
+    <h2>Thread</h2>
+    {% if user.is_authenticated %}
+      <a href="{% url 'books:thread_create' book.pk %}">쓰레드 작성</a>
+    {% endif %}
+  </div>
+
+  <div>
+    {% for thread in book.thread_set.all %}
+      <div class="d-flex flex-row justify-content-between">
+        <a
+          href="{% url 'books:thread_detail' book.pk thread.pk %}"
+          class="d-flex justify-content-between align-items-center"
+        >
+          <div class="thread-info">
+            <span class="fw-bold">{{ thread.title }}</span>
+            <span class="separator">|</span>
+            <span>{{ thread.user.username }}</span>
+          </div>
+        </a>
+        <div><i class="bi bi-heart-fill me-1"></i> {{ thread.likes.count }}</div>
+      </div>
+    {% empty %}
+      <p>게시글이 없습니다.</p>
+    {% endfor %}
+  </div>
+
+  <hr>
+
+  <div>
+    <a href="{% url 'books:index' %}" class="btn btn-secondary mb-5">BACK</a>
+  </div>
+{% endblock content %}
+
+{% block script %}
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script>
+    const recommendationForm = document.querySelector('#recommendations-form');
+    const recommendationButton = recommendationForm.querySelector('button');
+    const recommendationStatus = document.querySelector('#recommendations-status');
+    const recommendationList = document.querySelector('#recommendation-list');
+    const recommendationCard = document.querySelector('#recommendation-card');
+
+    recommendationForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      recommendationButton.disabled = true;
+      recommendationStatus.textContent = '추천 도서를 찾고 있습니다.';
+      recommendationList.hidden = true;
+
+      try {
+        const csrfToken = recommendationForm.elements.csrfmiddlewaretoken.value;
+        const { data } = await axios.post(recommendationForm.action, null, {
+          headers: { 'X-CSRFToken': csrfToken },
+        });
+        const cards = data.books.map((book) => {
+          const card = recommendationCard.content.cloneNode(true);
+          card.querySelector('a').href = book.detail_url;
+          const cover = card.querySelector('img');
+          if (book.cover) {
+            cover.src = book.cover;
+          } else {
+            cover.remove();
+          }
+          card.querySelector('h3').textContent = book.title;
+          card.querySelector('p').textContent = book.author;
+          return card;
+        });
+        recommendationList.replaceChildren(...cards);
+        recommendationList.hidden = cards.length === 0;
+
+        if (cards.length === 0) {
+          recommendationStatus.textContent = '추천할 다른 도서가 없습니다.';
+        } else {
+          recommendationStatus.textContent = data.source === 'ai'
+            ? 'AI가 도서의 주제와 소재를 비교해 골랐습니다.'
+            : '도서 소개와 장르의 유사도를 바탕으로 골랐습니다.';
+        }
+      } catch {
+        recommendationStatus.textContent = '추천을 불러오지 못했습니다. 다시 시도해 주세요.';
+      } finally {
+        recommendationButton.disabled = false;
+      }
+    });
+  </script>
+{% endblock script %}

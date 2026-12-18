@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>{{ person.username }}님의 프로필</h1>
+  <hr>
+
+  {% if person.profile_img %}
+    <img src="{{ person.profile_img.url }}" alt="프로필 사진" style="width:200px; height:200px; object-fit: cover; border-radius: 50%; margin-bottom:3rem;">
+  {% endif %}
+  
+  <p>아이디: {{ person.username }}</p>
+  <p>이메일: {{ person.email }}</p>
+  <p>이름: {{ person.last_name }}{{ person.first_name }}</p>
+  <p>성별: {{ person.get_gender_display }}</p>
+  <p>나이: {{ person.age }}</p>
+  <p>주간 평균 독서 시간: {{ person.weekly_avg_reading_time }}시간</p>
+  <p>연간 독서량: {{ person.annual_reading_amount }}권</p>
+  <p>관심 장르: 
+    {% for category in person.interested_genres.all %}
+      <li>{{ category.name }}</li>
+    {% empty %}
+      없음
+    {% endfor %}
+  </p>
+  <hr>
+  <div class="d-flex flex-row justify-content-between align-items-center">
+    <div>
+      <p>팔로워 : <span id="followers-count">{{ person.followers.count }}</span></p>
+      <p class="mb-0">팔로잉 : <span id="followings-count">{{ person.followings.count }}</span></p>
+    </div>
+    {% if user.is_authenticated and user != person %}
+      <form id="follow-form" data-user-id="{{ person.pk }}">
+        {% csrf_token %}
+        {% if user in person.followers.all %}
+          <input type="submit" value="언팔로우" class="btn btn-outline-success">
+        {% else %}
+          <input type="submit" value="팔로우" class="btn btn-success">
+        {% endif %}
+      </form>
+    {% endif %}
+  </div>
+  <hr>
+  <h2>{{ person.username }}님의 쓰레드 목록</h2>
+  <ul>
+    {% for thread in person.thread_set.all %}
+      <li>
+        <a href="{% url 'books:thread_detail' thread.book.pk thread.pk %}">
+          {{ thread.title }}
+        </a>
+        - 좋아요: {{ thread.likes.count }}
+      </li>
+    {% empty %}
+      <li>작성된 쓰레드가 없습니다.</li>
+    {% endfor %}
+  </ul>
+{% endblock content %}
+
+{% block script %}
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+  const followForm = document.querySelector('#follow-form')
+
+  if (followForm) {
+    const csrftoken = followForm.querySelector('[name=csrfmiddlewaretoken]').value
+    const followersCount = document.querySelector('#followers-count')
+    const followingsCount = document.querySelector('#followings-count')
+
+    followForm.addEventListener('submit', function (event) {
+      event.preventDefault()
+      const userId = this.dataset.userId
+      const submitBtn = this.querySelector('input[type=submit]')
+
+      axios({
+        method: 'post',
+        url: `/accounts/${userId}/follow/`,
+        headers: { 'X-CSRFToken': csrftoken },
+      })
+        .then((response) => {
+          const { is_followed, followers_count, followings_count } = response.data
+          if (is_followed) {
+            submitBtn.value = '언팔로우'
+            submitBtn.className = 'btn btn-outline-success'
+          } else {
+            submitBtn.value = '팔로우'
+            submitBtn.className = 'btn btn-success'
+          }
+          followersCount.textContent = followers_count
+          followingsCount.textContent = followings_count
+        })
+        .catch((error) => {
+          console.error(error)
+          alert(error.response?.data?.error ?? '요청을 처리하지 못했습니다.')
+        })
+    })
+  }
+</script>
+{% endblock script %}
